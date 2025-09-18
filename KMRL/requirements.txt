@@ -1,0 +1,63 @@
+# Core dependencies
+sqlalchemy>=1.4.0
+python-magic>=0.4.24
+python-magic-bin>=0.4.14; sys_platform == "win32"
+
+# PDF processing
+pdfplumber>=0.7.0
+pdf2image>=1.16.0
+
+# Image processing and OCR
+Pillow>=9.0.0
+pytesseract>=0.3.10
+
+# Office documents
+python-docx>=0.8.11
+pandas>=1.3.0
+openpyxl>=3.0.9
+
+# CAD files
+ezdxf>=0.17.0
+
+# Email processing
+imapclient>=2.3.0
+pyzmail36>=1.0.4
+
+# File watching
+watchdog>=2.1.0
+
+# SharePoint (optional)
+# Office365-REST-Python-Client>=2.3.11
+
+# Utilities
+requests>=2.25.0
+
+# ML Dependencies for Enhanced Features
+transformers>=4.21.0
+sentence-transformers>=2.2.0
+torch>=1.12.0
+numpy>=1.21.0
+scikit-learn>=1.1.0
+
+# Optional GPU support (uncomment if you have CUDA)
+# torch>=1.12.0+cu117 -f https://download.pytorch.org/whl/torch_stable.html
+
+# Development and testing
+pytest>=7.0.0
+black>=22.0.0
+flake8>=5.0.0
+
+# Web framework dependencies
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+jinja2>=3.1.2
+python-multipart>=0.0.6
+aiofiles>=23.0.0
+
+# For WebSocket support (real-time updates)
+websockets>=12.0
+
+# For better JSON serialization
+pydantic>=2.5.0
+
+# For CORS support

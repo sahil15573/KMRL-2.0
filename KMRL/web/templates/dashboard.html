@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{title}} - KMRL</title>
+    <!-- Enhanced Font Loading -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="/static/css/dashboard.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Premium Navigation with Glass Effect -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">
+                <i class="bi bi-train-front"></i> 
+                <span>KMRL Document System</span>
+                <small class="badge bg-light text-primary ms-2">v2.0</small>
+            </a>
+            <div class="navbar-nav ms-auto d-flex align-items-center">
+                <div class="nav-item me-4">
+                    <span class="navbar-text">
+                        <span id="ml-status" class="badge bg-success">
+                            <i class="bi bi-cpu-fill me-1"></i>ML Enabled
+                        </span>
+                    </span>
+                </div>
+                <div class="nav-item">
+                    <span class="navbar-text d-flex align-items-center">
+                        <i class="bi bi-activity me-2"></i>
+                        <span id="system-status">Healthy</span>
+                        <span class="ms-2 badge bg-success-subtle text-success border border-success-subtle">
+                            <i class="bi bi-circle-fill" style="font-size: 0.5rem;"></i>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid mt-4">
+        <!-- Enhanced Dashboard Header with Breadcrumb -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <!-- Breadcrumb -->
+                <nav aria-label="breadcrumb" class="mb-3">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><i class="bi bi-house-door"></i> Home</li>
+                        <li class="breadcrumb-item active">Dashboard</li>
+                    </ol>
+                </nav>
+                
+                <div class="d-flex justify-content-between align-items-start">
+                    <div class="flex-grow-1">
+                        <h1 class="display-6 mb-2 text-white">
+                            <i class="bi bi-speedometer2 text-primary me-2"></i>
+                            Dashboard Overview
+                        </h1>
+                        <p class="text-muted mb-0 fs-5">
+                            Monitor and manage your intelligent document processing system
+                        </p>
+                        <div class="d-flex align-items-center mt-2 text-muted">
+                            <small class="me-3">
+                                <i class="bi bi-calendar3 me-1"></i>
+                                Last updated: <span id="last-updated">Loading...</span>
+                            </small>
+                            <small>
+                                <i class="bi bi-database me-1"></i>
+                                PostgreSQL Connected
+                            </small>
+                        </div>
+                    </div>
+                    <div class="d-flex flex-column gap-2">
+                        <div class="btn-group" role="group">
+                            <button type="button" class="btn btn-outline-primary" onclick="refreshDashboard()" data-bs-toggle="tooltip" title="Refresh all data">
+                                <i class="bi bi-arrow-clockwise me-1"></i> Refresh
+                            </button>
+                            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#uploadModal" data-bs-toggle="tooltip" title="Upload new document">
+                                <i class="bi bi-cloud-upload me-1"></i> Upload Document
+                            </button>
+                        </div>
+                        <small class="text-muted text-center">
+                            <i class="bi bi-shield-check me-1"></i> Secure Processing
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Enhanced Statistics Cards with Progress Indicators -->
+        <div class="row mb-5" id="stats-cards">
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="card bg-primary text-white h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div class="flex-grow-1">
+                                <h2 class="display-4 fw-bold mb-0" id="total-documents">-</h2>
+                                <h6 class="fw-semibold mb-1">Total Documents</h6>
+                                <small class="opacity-75">All processed files</small>
+                            </div>
+                            <div class="d-flex flex-column align-items-end">
+                                <i class="bi bi-files display-6 mb-2"></i>
+                                <span class="badge bg-light text-primary">
+                                    <i class="bi bi-arrow-up-short"></i>12%
+                                </span>
+                            </div>
+                        </div>
+                        <div class="progress" style="height: 4px;">
+                            <div class="progress-bar bg-light" style="width: 75%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="card bg-success text-white h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div class="flex-grow-1">
+                                <h2 class="display-4 fw-bold mb-0" id="processed-success">-</h2>
+                                <h6 class="fw-semibold mb-1">Successfully Processed</h6>
+                                <small class="opacity-75">Completed without errors</small>
+                            </div>
+                            <div class="d-flex flex-column align-items-end">
+                                <i class="bi bi-check-circle display-6 mb-2"></i>
+                                <span class="badge bg-light text-success">
+                                    <i class="bi bi-check2"></i>98%
+                                </span>
+                            </div>
+                        </div>
+                        <div class="progress" style="height: 4px;">
+                            <div class="progress-bar bg-light" style="width: 98%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="card bg-info text-white h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div class="flex-grow-1">
+                                <h2 class="display-4 fw-bold mb-0" id="ml-summaries">-</h2>
+                                <h6 class="fw-semibold mb-1">AI Summaries</h6>
+                                <small class="opacity-75">Generated by ML models</small>
+                            </div>
+                            <div class="d-flex flex-column align-items-end">
+                                <i class="bi bi-robot display-6 mb-2"></i>
+                                <span class="badge bg-light text-info">
+                                    <i class="bi bi-cpu"></i>AI
+                                </span>
+                            </div>
+                        </div>
+                        <div class="progress" style="height: 4px;">
+                            <div class="progress-bar bg-light" style="width: 85%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="card bg-warning text-white h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div class="flex-grow-1">
+                                <h2 class="display-4 fw-bold mb-0" id="alerts-count">-</h2>
+                                <h6 class="fw-semibold mb-1">Active Alerts</h6>
+                                <small class="opacity-75">Require attention</small>
+                            </div>
+                            <div class="d-flex flex-column align-items-end">
+                                <i class="bi bi-exclamation-triangle display-6 mb-2"></i>
+                                <span class="badge bg-light text-warning">
+                                    <i class="bi bi-bell"></i>New
+                                </span>
+                            </div>
+                        </div>
+                        <div class="progress" style="height: 4px;">
+                            <div class="progress-bar bg-light" style="width: 25%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Tabs -->
+        <div class="row">
+            <div class="col-12">
+                <ul class="nav nav-tabs" id="mainTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="documents-tab" data-bs-toggle="tab" data-bs-target="#documents" type="button">
+                            <i class="bi bi-file-earmark-text"></i> Documents
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="search-tab" data-bs-toggle="tab" data-bs-target="#search" type="button">
+                            <i class="bi bi-search"></i> Search & Analysis
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="insights-tab" data-bs-toggle="tab" data-bs-target="#insights" type="button">
+                            <i class="bi bi-graph-up"></i> AI Insights
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="system-tab" data-bs-toggle="tab" data-bs-target="#system" type="button">
+                            <i class="bi bi-gear"></i> System Health
+                        </button>
+                    </li>
+                </ul>
+
+                <div class="tab-content border border-top-0 p-3">
+                    <!-- Documents Tab -->
+                    <div class="tab-pane fade show active" id="documents">
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <h4 class="text-white">Recent Documents</h4>
+                            </div>
+                            <div class="col-md-6 text-end">
+                                <div class="btn-group btn-group-sm">
+                                    <button class="btn btn-outline-secondary" onclick="filterDocuments('all')">All</button>
+                                    <button class="btn btn-outline-secondary" onclick="filterDocuments('ENGINEERING')">Engineering</button>
+                                    <button class="btn btn-outline-secondary" onclick="filterDocuments('SAFETY')">Safety</button>
+                                    <button class="btn btn-outline-secondary" onclick="filterDocuments('FINANCE')">Finance</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="table-responsive">
+                            <table class="table table-hover text-white" id="documents-table">
+                                <thead>
+                                    <tr>
+                                        <th>Filename</th>
+                                        <th>Department</th>
+                                        <th>Type</th>
+                                        <th>Status</th>
+                                        <th>Processed</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="documents-tbody">
+                                    <tr>
+                                        <td colspan="6" class="text-center">Loading documents...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Search Tab -->
+                    <div class="tab-pane fade" id="search">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5><i class="bi bi-search"></i> Semantic Search</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <form id="search-form">
+                                            <div class="mb-3">
+                                                <label for="search-query" class="form-label">Search Query</label>
+                                                <input type="text" class="form-control" id="search-query" placeholder="e.g., safety incident">
+                                            </div>
+                                            <div class="mb-3">
+                                                <label for="search-department" class="form-label">Department</label>
+                                                <select class="form-select" id="search-department">
+                                                    <option value="">All Departments</option>
+                                                    <option value="ENGINEERING">Engineering</option>
+                                                    <option value="SAFETY">Safety</option>
+                                                    <option value="FINANCE">Finance</option>
+                                                    <option value="HR">HR</option>
+                                                    <option value="OPERATIONS">Operations</option>
+                                                    <option value="LEGAL">Legal</option>
+                                                    <option value="REGULATORY">Regulatory</option>
+                                                </select>
+                                            </div>
+                                            <div class="mb-3">
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" id="use-semantic" checked>
+                                                    <label class="form-check-label" for="use-semantic">
+                                                        Use AI Semantic Search
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            <button type="submit" class="btn btn-primary w-100">
+                                                <i class="bi bi-search"></i> Search
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div id="search-results" class="d-none">
+                                    <h5>Search Results</h5>
+                                    <div id="search-results-content"></div>
+                                </div>
+                                <div id="search-placeholder" class="text-center text-muted mt-5">
+                                    <i class="bi bi-search fs-1"></i>
+                                    <p class="mt-3">Enter a search query to find documents using AI-powered semantic search</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AI Insights Tab -->
+                    <div class="tab-pane fade" id="insights">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5><i class="bi bi-graph-up"></i> Department Distribution</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <canvas id="departmentChart" width="400" height="200"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5><i class="bi bi-shield-exclamation"></i> Compliance Overview</h5>
+                                    </div>
+                                    <div class="card-body" id="compliance-overview">
+                                        <p>Loading compliance data...</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5><i class="bi bi-exclamation-triangle"></i> High Priority Alerts</h5>
+                                    </div>
+                                    <div class="card-body" id="priority-alerts">
+                                        <p>Loading alerts...</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- System Health Tab -->
+                    <div class="tab-pane fade" id="system">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5><i class="bi bi-cpu"></i> System Metrics</h5>
+                                    </div>
+                                    <div class="card-body" id="system-metrics">
+                                        <p>Loading system metrics...</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5><i class="bi bi-activity"></i> Processing Queue</h5>
+                                    </div>
+                                    <div class="card-body" id="processing-queue">
+                                        <p>Loading queue status...</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload Modal -->
+    <div class="modal fade" id="uploadModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Upload Document</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="upload-form" enctype="multipart/form-data">
+                        <div class="mb-3">
+                            <label for="upload-file" class="form-label">Select File</label>
+                            <input type="file" class="form-control" id="upload-file" name="file" accept=".pdf,.docx,.doc,.jpg,.jpeg,.png,.tiff,.dwg,.dxf,.txt,.csv,.xlsx" required>
+                            <div class="form-text">Supported: PDF, DOCX, Images, CAD files, Text files</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="upload-channel" class="form-label">Channel</label>
+                            <select class="form-select" id="upload-channel" name="channel">
+                                <option value="WEB_UPLOAD">Web Upload</option>
+                                <option value="MANUAL">Manual Upload</option>
+                                <option value="SCAN">Scanned Document</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="upload-uploader" class="form-label">Uploader Name</label>
+                            <input type="text" class="form-control" id="upload-uploader" name="uploader" value="web_user">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="uploadDocument()">Upload & Process</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Document Details Modal -->
+    <div class="modal fade" id="documentModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="document-modal-title">Document Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="document-modal-body">
+                    <!-- Content loaded dynamically -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" id="download-document">Download</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Chart.js for visualizations -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom JavaScript -->
+    <script src="/static/js/dashboard.js"></script>
+</body>
+</html>
